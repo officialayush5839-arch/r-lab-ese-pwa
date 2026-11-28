@@ -1,0 +1,5 @@
+# Temporary and test artifacts
+lighthouse-report.json
+*.py
+tests/
+.vercel

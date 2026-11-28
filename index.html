@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete 30 R Programming Lab ESE questions, solutions, requirements, and viva notes with full offline support.">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2563eb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="R Lab ESE">
+<link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+
+<title>SDA-ASA Lab ESE – 30 R Programs</title>
+<style>
+:root{--ink:#172b4d;--muted:#64748b;--blue:#2563eb;--pale:#eff6ff;--line:#dbe5f1;--bg:#f6f9fd;--white:#fff;--code:#101b2d}
+*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:90px} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#eaf3ff,#fff);border-bottom:1px solid var(--line);padding:34px 22px 28px}
+.wrap{max-width:1180px;margin:auto} .tag{display:inline-block;color:#1d4ed8;background:#dbeafe;border-radius:20px;padding:4px 11px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(27px,4vw,40px);line-height:1.15;margin:12px 0 8px} .subtitle{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:25px;max-width:1180px;margin:26px auto;padding:0 18px}
+nav{position:sticky;top:18px;align-self:start;background:white;border:1px solid var(--line);border-radius:14px;padding:16px;max-height:calc(100vh - 36px);overflow:auto}
+nav h3{margin:0 0 10px;font-size:14px} .navlinks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px} nav a{text-decoration:none;text-align:center;color:#1e40af;background:#f1f6ff;border:1px solid #e2ebfa;border-radius:7px;padding:5px 2px;font-size:12px;font-weight:700} nav a:hover{background:#dbeafe}
+main{min-width:0} .intro,.question,.reference{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 2px 8px rgba(20,50,90,.035)}
+.intro h2,.reference h2{margin:0 0 10px;font-size:20px} .intro ul{margin:8px 0 0;padding-left:22px} .intro li{margin:5px 0}
+.toolbar{display:flex;gap:10px;margin:0 0 18px} input{width:100%;padding:12px 14px;border:1px solid #cbd8e8;border-radius:9px;font-size:15px;outline:none} input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #dbeafe}
+.qhead{display:flex;gap:14px;align-items:center;margin-bottom:16px} .qnum{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:var(--pale);color:#1d4ed8;font-weight:800;font-size:17px;flex:none} h2{margin:0;font-size:21px;line-height:1.3} .eyebrow{margin:4px 0 0;color:var(--muted);font-size:12px}
+h3{font-size:15px;margin:0 0 7px} .requirements{background:#f8fbff;border-left:3px solid #60a5fa;padding:12px 15px;border-radius:7px;margin-bottom:16px} .requirements p{margin:0;color:#334155}
+.codehead{display:flex;justify-content:space-between;align-items:center;margin:8px 0} .codehead h3{margin:0} .copy{border:1px solid #cbd8e8;background:white;color:#1d4ed8;padding:7px 11px;border-radius:7px;cursor:pointer;font-weight:700} .copy:hover{background:#eff6ff}
+pre{margin:0;background:var(--code);color:#e5edf8;padding:17px;border-radius:10px;overflow:auto;tab-size:2;white-space:pre} code{font:13px/1.6 Consolas,Monaco,'Courier New',monospace}
+.note{margin-top:14px;background:#fff9e9;border:1px solid #f3dfac;border-radius:8px;padding:11px 13px;color:#624b16;font-size:14px}
+.reference table{width:100%;border-collapse:collapse} .reference th,.reference td{border-bottom:1px solid var(--line);padding:9px;text-align:left;vertical-align:top} .reference th{background:#f4f8fd} .reference code{color:#1e40af;white-space:normal}
+.missing{background:#fffaf0;border:1px solid #f2dfb5;border-radius:10px;padding:14px;margin-top:14px;color:#634d1b}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:13px} .hidden{display:none!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none}.navlinks{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:480px){header{padding:25px 17px}.layout{padding:0 10px;margin:14px auto}.question,.intro,.reference{padding:15px}h2{font-size:18px}pre{padding:12px}code{font-size:12px}}
+@media print{body{background:white}nav,.toolbar,.copy{display:none!important}.layout{display:block;margin:0;padding:0}.question,.intro,.reference{box-shadow:none;break-inside:avoid}pre{white-space:pre-wrap;overflow:visible;background:#f3f5f8;color:#111;border:1px solid #ddd}header{padding:15px}}
+
+/* PWA and UX Enhancements */
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.status-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;letter-spacing:.02em;transition:all .2s ease}
+.status-online{background:#dcfce7;color:#15803d;border:1px solid #bbf7d0}
+.status-offline{background:#fef3c7;color:#b45309;border:1px solid #fde68a}
+.status-pill .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.status-online .dot{background:#16a34a;box-shadow:0 0 0 2px rgba(22,163,74,.2)}
+.status-offline .dot{background:#d97706;box-shadow:0 0 0 2px rgba(217,119,6,.2)}
+.btn-install{display:inline-flex;align-items:center;gap:7px;background:var(--blue);color:white;border:none;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s ease;box-shadow:0 2px 6px rgba(37,99,235,.2)}
+.btn-install:hover{background:#1d4ed8}
+.btn-install svg{width:16px;height:16px;fill:currentColor}
+.update-toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:#101b2d;color:white;padding:12px 18px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.2);display:flex;align-items:center;gap:12px;font-size:14px;animation:slideUp .3s ease}
+.update-toast button{background:var(--blue);color:white;border:none;padding:6px 12px;border-radius:6px;font-weight:700;cursor:pointer}
+.update-toast button:hover{background:#1d4ed8}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.search-wrapper{position:relative;width:100%}
+.search-count{font-size:13px;color:var(--muted);white-space:nowrap;padding:0 4px;margin-top:6px;display:block}
+.no-results{display:none;background:white;border:1px solid var(--line);border-radius:14px;padding:32px;text-align:center;color:var(--muted);margin-bottom:18px}
+.nav-highlight{background:#2563eb!important;color:white!important;border-color:#1d4ed8!important}
+
+</style></head><body>
+<header><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
+  <span class="tag">Practical exam preparation</span>
+  <div class="header-actions">
+    <span id="net-status" class="status-pill status-online" title="All 30 questions and solutions are cached offline"><span class="dot"></span> Online (Offline Ready)</span>
+    <button id="btn-install" class="btn-install" type="button" style="display:none;" aria-label="Install R Lab ESE App">
+      <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+      Install App
+    </button>
+  </div>
+</div><h1>SDA-ASA Lab ESE<br>Complete 30 R Programs</h1><p class="subtitle">All 30 questions, simple R code, requirements and exam notes in one page.</p></div></header>
+<div class="layout"><nav><h3>Jump to question</h3><div class="navlinks"><a href="#q1">Q1</a><a href="#q2">Q2</a><a href="#q3">Q3</a><a href="#q4">Q4</a><a href="#q5">Q5</a><a href="#q6">Q6</a><a href="#q7">Q7</a><a href="#q8">Q8</a><a href="#q9">Q9</a><a href="#q10">Q10</a><a href="#q11">Q11</a><a href="#q12">Q12</a><a href="#q13">Q13</a><a href="#q14">Q14</a><a href="#q15">Q15</a><a href="#q16">Q16</a><a href="#q17">Q17</a><a href="#q18">Q18</a><a href="#q19">Q19</a><a href="#q20">Q20</a><a href="#q21">Q21</a><a href="#q22">Q22</a><a href="#q23">Q23</a><a href="#q24">Q24</a><a href="#q25">Q25</a><a href="#q26">Q26</a><a href="#q27">Q27</a><a href="#q28">Q28</a><a href="#q29">Q29</a><a href="#q30">Q30</a></div></nav><main>
+<section class="intro"><h2>Before you start</h2><ul><li>Run each question as a separate R script. The code uses base R wherever possible.</li><li>For CSV questions, keep the CSV file in the current working directory or provide its full path in read.csv().</li><li>The question bank does not provide the actual CSV datasets, Assignment 5B marks, or Assignment 6 two-way ANOVA data. For those questions, the code clearly identifies assumed column names or input placeholders. Replace them with the exact names/data supplied by your college.</li><li>The standard Students Performance dataset is assumed to contain columns such as gender, parental level of education, test preparation course, math score, reading score, and writing score. Column names are normalised in the examples where needed.</li><li>R uses sample variance and sample standard deviation by default through var() and sd().</li></ul><div class="missing"><strong>Important missing information:</strong> The PDF contains the question statements but does not include the household electricity CSV, Students Performance CSV, Mall Customers CSV, Assignment 5B marks, or Assignment 6 data. Therefore, Q4–Q15 use clearly stated common column-name assumptions, Q22 requires the 15 actual marks, and Q28 requires the actual Assignment 6 observations. Do not memorise invented dataset values as if they came from your college files. The code structure is provided; match filenames and column names to the files supplied in your lab.</div></section>
+<div class="toolbar" style="flex-direction:column;gap:6px">
+  <div class="search-wrapper">
+    <input id="search" type="search" placeholder="Search questions, R code or topics (e.g. ANOVA, t-test, matrix, histogram)…" aria-label="Search questions">
+  </div>
+  <div id="search-stats" class="search-count">Showing 30 of 30 questions · Offline search ready</div>
+</div>
+<div id="no-results" class="no-results"><h3>No matching questions found</h3><p>Try searching for a different statistical test or R function (e.g. "t.test", "chi-square", "ANOVA", "mean").</p></div>
+<article class="question" id="q1" data-search="Q1. Student Performance Analysis Using R Data Structures Create vectors for 8 students and three subjects; make a matrix; calculate totals and averages; find students scoring above 75 in every subject; create a PASS/FAIL data frame; show the highest scorer and summary.">
+      <div class="qhead"><span class="qnum">Q01</span><div><h2>Student Performance Analysis Using R Data Structures</h2><p class="eyebrow">Question 1 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Create vectors for 8 students and three subjects; make a matrix; calculate totals and averages; find students scoring above 75 in every subject; create a PASS/FAIL data frame; show the highest scorer and summary.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>names &lt;- c(&quot;Amit&quot;, &quot;Riya&quot;, &quot;Neha&quot;, &quot;Rahul&quot;, &quot;Pooja&quot;, &quot;Karan&quot;, &quot;Sneha&quot;, &quot;Arjun&quot;)
+math &lt;- c(85, 72, 90, 35, 78, 88, 66, 92)
+statistics &lt;- c(80, 68, 95, 45, 82, 91, 70, 89)
+programming &lt;- c(90, 75, 88, 50, 85, 94, 72, 96)
+
+marks &lt;- cbind(math, statistics, programming)
+rownames(marks) &lt;- names
+
+total &lt;- rowSums(marks)
+average &lt;- rowMeans(marks)
+
+# Students scoring more than 75 in all three subjects
+above75 &lt;- apply(marks &gt; 75, 1, all)
+print(names[above75])
+
+result &lt;- ifelse(apply(marks &gt;= 40, 1, all), &quot;PASS&quot;, &quot;FAIL&quot;)
+
+student_data &lt;- data.frame(
+  Name = names, marks,
+  Total = total, Average = average,
+  Result = result
+)
+
+print(student_data)
+top_student &lt;- student_data[which.max(student_data$Total), ]
+print(top_student)
+print(summary(student_data))</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> The marks are sample values because the question does not supply actual marks. A student passes only when every subject mark is at least 40.</aside>
+    </article><article class="question" id="q2" data-search="Q2. Matrix Operations and Student Ranking Create a 6 × 4 marks matrix with row and column names; calculate row totals/averages and column averages; find highest and lowest totals; rank students; create a data frame and filter above the overall class average.">
+      <div class="qhead"><span class="qnum">Q02</span><div><h2>Matrix Operations and Student Ranking</h2><p class="eyebrow">Question 2 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Create a 6 × 4 marks matrix with row and column names; calculate row totals/averages and column averages; find highest and lowest totals; rank students; create a data frame and filter above the overall class average.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>marks &lt;- matrix(c(
+  80, 75, 90, 85,
+  65, 70, 68, 72,
+  90, 88, 92, 95,
+  55, 60, 58, 62,
+  78, 82, 80, 76,
+   70, 74, 72, 76
+), nrow = 6, byrow = TRUE)
+rownames(marks) &lt;- c(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;, &quot;E&quot;, &quot;F&quot;)
+colnames(marks) &lt;- c(&quot;Subject1&quot;, &quot;Subject2&quot;, &quot;Subject3&quot;, &quot;Subject4&quot;)
+
+total &lt;- rowSums(marks)
+average &lt;- rowMeans(marks)
+subject_average &lt;- colMeans(marks)
+rank &lt;- rank(-total)
+
+print(total)
+print(average)
+print(subject_average)
+cat(&quot;Highest total:&quot;, names(which.max(total)), &quot;\n&quot;)
+cat(&quot;Lowest total:&quot;, names(which.min(total)), &quot;\n&quot;)
+
+result &lt;- data.frame(marks, Total = total,
+                     Average = average, Rank = rank)
+print(result)
+
+class_average &lt;- mean(average)
+print(result[result$Average &gt; class_average, ])</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> The question does not give marks, so the matrix contains example values. rank(-total) assigns rank 1 to the highest total.</aside>
+    </article><article class="question" id="q3" data-search="Q3. List, Data Frame and Conditional Data Analysis Create a list for at least 8 employees; convert it to a data frame; calculate department-wise average; classify scores; filter one department above the overall average.">
+      <div class="qhead"><span class="qnum">Q03</span><div><h2>List, Data Frame and Conditional Data Analysis</h2><p class="eyebrow">Question 3 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Create a list for at least 8 employees; convert it to a data frame; calculate department-wise average; classify scores; filter one department above the overall average.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>employee_list &lt;- list(
+  ID = 101:108,
+  Name = c(&quot;Amit&quot;, &quot;Riya&quot;, &quot;Neha&quot;, &quot;Raj&quot;, &quot;Pooja&quot;, &quot;Karan&quot;, &quot;Sneha&quot;, &quot;Arjun&quot;),
+  Department = c(&quot;HR&quot;, &quot;IT&quot;, &quot;IT&quot;, &quot;Sales&quot;, &quot;HR&quot;, &quot;Sales&quot;, &quot;IT&quot;, &quot;HR&quot;),
+  Score = c(88, 75, 92, 68, 81, 73, 65, 90)
+)
+
+emp &lt;- as.data.frame(employee_list)
+print(emp)
+
+department_average &lt;- aggregate(Score ~ Department, data = emp, mean)
+print(department_average)
+
+emp$Grade &lt;- ifelse(emp$Score &gt;= 85, &quot;Excellent&quot;,
+             ifelse(emp$Score &gt;= 70, &quot;Good&quot;, &quot;Average&quot;))
+print(emp)
+
+overall_average &lt;- mean(emp$Score)
+department_name &lt;- &quot;IT&quot;
+filtered &lt;- emp[emp$Department == department_name &amp;
+                emp$Score &gt; overall_average, ]
+print(filtered)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> Change department_name to the department asked by the examiner.</aside>
+    </article><article class="question" id="q4" data-search="Q4. Household Electricity Consumption Analysis Import the CSV; show structure, dimensions and first five rows; calculate appliance count and consumption per household; find maximum/minimum bill; calculate average bill and filter above-average bills.">
+      <div class="qhead"><span class="qnum">Q04</span><div><h2>Household Electricity Consumption Analysis</h2><p class="eyebrow">Question 4 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Import the CSV; show structure, dimensions and first five rows; calculate appliance count and consumption per household; find maximum/minimum bill; calculate average bill and filter above-average bills.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>data &lt;- read.csv(&quot;Household_Electricity.csv&quot;)
+
+str(data)
+dim(data)
+head(data, 5)
+
+# Assumption: appliance columns are named Fan, Light, AC, TV and Refrigerator.
+appliance_cols &lt;- c(&quot;Fan&quot;, &quot;Light&quot;, &quot;AC&quot;, &quot;TV&quot;, &quot;Refrigerator&quot;)
+
+data$Total_Appliances &lt;- rowSums(data[, appliance_cols], na.rm = TRUE)
+# Assumption: the bill column is named Electricity_Bill.
+data$Total_Consumption &lt;- rowSums(data[, appliance_cols], na.rm = TRUE)
+
+max_house &lt;- data[which.max(data$Electricity_Bill), ]
+min_house &lt;- data[which.min(data$Electricity_Bill), ]
+average_bill &lt;- mean(data$Electricity_Bill, na.rm = TRUE)
+above_average &lt;- data[data$Electricity_Bill &gt; average_bill, ]
+
+print(max_house)
+print(min_house)
+print(average_bill)
+print(above_average)
+print(data)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> Replace the filename and column names with those in your actual CSV. Total_Consumption above sums appliance-column values; if your dataset has separate kWh columns, use those columns instead. Appliance count assumes the appliance columns contain counts/presence values.</aside>
+    </article><article class="question" id="q5" data-search="Q5. Electricity Bill Classification Using Functions and Loops Import the electricity dataset; write a bill-category function; classify each household using a for loop and if-else; display counts and percentages.">
+      <div class="qhead"><span class="qnum">Q05</span><div><h2>Electricity Bill Classification Using Functions and Loops</h2><p class="eyebrow">Question 5 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Import the electricity dataset; write a bill-category function; classify each household using a for loop and if-else; display counts and percentages.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>data &lt;- read.csv(&quot;Household_Electricity.csv&quot;)
+
+classify_bill &lt;- function(bill) {
+  if (bill &lt; 1000) {
+    return(&quot;Low&quot;)
+  } else if (bill &lt;= 3000) {
+    return(&quot;Medium&quot;)
+  } else {
+    return(&quot;High&quot;)
+  }
+}
+
+data$Category &lt;- character(nrow(data))
+
+for (i in 1:nrow(data)) {
+  data$Category[i] &lt;- classify_bill(data$Electricity_Bill[i])
+
+  if (data$Category[i] == &quot;Low&quot;) {
+    print(paste(data$Household_ID[i], &quot;has a Low bill&quot;))
+  } else if (data$Category[i] == &quot;Medium&quot;) {
+    print(paste(data$Household_ID[i], &quot;has a Medium bill&quot;))
+  } else {
+    print(paste(data$Household_ID[i], &quot;has a High bill&quot;))
+  }
+}
+
+counts &lt;- table(data$Category)
+percentages &lt;- prop.table(counts) * 100
+print(counts)
+print(percentages)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> This uses below ₹1000 = Low, ₹1000 through ₹3000 inclusive = Medium, and above ₹3000 = High. Replace column names if needed.</aside>
+    </article><article class="question" id="q6" data-search="Q6. Appliance Consumption Analysis Using R Calculate appliances per household; filter households with more than 5 appliances and bill above ₹3000; compare average bills with/without AC; find appliance with greatest total count.">
+      <div class="qhead"><span class="qnum">Q06</span><div><h2>Appliance Consumption Analysis Using R</h2><p class="eyebrow">Question 6 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Calculate appliances per household; filter households with more than 5 appliances and bill above ₹3000; compare average bills with/without AC; find appliance with greatest total count.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>data &lt;- read.csv(&quot;Household_Electricity.csv&quot;)
+
+appliance_cols &lt;- c(&quot;Fan&quot;, &quot;Light&quot;, &quot;AC&quot;, &quot;TV&quot;, &quot;Refrigerator&quot;, &quot;Washing_Machine&quot;)
+data$Total_Appliances &lt;- rowSums(data[, appliance_cols], na.rm = TRUE)
+
+filtered &lt;- data[data$Total_Appliances &gt; 5 &amp;
+                 data$Electricity_Bill &gt; 3000, ]
+print(filtered)
+
+# Assumption: AC column is 1/0 or TRUE/FALSE indicating AC availability.
+with_ac &lt;- data[data$AC &gt; 0, ]
+without_ac &lt;- data[data$AC == 0, ]
+
+cat(&quot;Average bill with AC:&quot;,
+    mean(with_ac$Electricity_Bill, na.rm = TRUE), &quot;\n&quot;)
+cat(&quot;Average bill without AC:&quot;,
+    mean(without_ac$Electricity_Bill, na.rm = TRUE), &quot;\n&quot;)
+
+appliance_totals &lt;- colSums(data[, appliance_cols], na.rm = TRUE)
+print(appliance_totals)
+cat(&quot;Highest-count appliance:&quot;,
+    names(which.max(appliance_totals)), &quot;\n&quot;)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> If AC is recorded as Yes/No text, replace the filters with data$AC == &quot;Yes&quot; and data$AC == &quot;No&quot;. The appliance columns must represent counts or 0/1 availability for colSums to be meaningful.</aside>
+    </article><article class="question" id="q7" data-search="Q7. Data Cleaning and Statistical Analysis Import Students Performance; calculate missing count and percentage by column; replace numeric missing values by mean and categorical missing values by mode; compare Math Score statistics before/after.">
+      <div class="qhead"><span class="qnum">Q07</span><div><h2>Data Cleaning and Statistical Analysis</h2><p class="eyebrow">Question 7 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Import Students Performance; calculate missing count and percentage by column; replace numeric missing values by mean and categorical missing values by mode; compare Math Score statistics before/after.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>data &lt;- read.csv(&quot;StudentsPerformance.csv&quot;)
+names(data) &lt;- tolower(gsub(&quot; &quot;, &quot;_&quot;, names(data)))
+
+missing_count &lt;- colSums(is.na(data))
+missing_percent &lt;- colMeans(is.na(data)) * 100
+print(missing_count)
+print(missing_percent)
+
+mode_value &lt;- function(x) {
+  values &lt;- na.omit(x)
+  names(which.max(table(values)))
+}
+
+math_before &lt;- data$math_score
+cat(&quot;Before cleaning - Mean:&quot;, mean(math_before, na.rm = TRUE),
+    &quot;Median:&quot;, median(math_before, na.rm = TRUE),
+    &quot;SD:&quot;, sd(math_before, na.rm = TRUE), &quot;\n&quot;)
+
+for (i in names(data)) {
+  if (is.numeric(data[[i]])) {
+    data[[i]][is.na(data[[i]])] &lt;-
+      mean(data[[i]], na.rm = TRUE)
+  } else {
+    data[[i]][is.na(data[[i]])] &lt;-
+      mode_value(data[[i])
+  }
+}
+
+cat(&quot;After cleaning - Mean:&quot;, mean(data$math_score),
+    &quot;Median:&quot;, median(data$math_score),
+    &quot;SD:&quot;, sd(data$math_score), &quot;\n&quot;)
+print(data)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> Mode is the most frequent value. This helper returns the most frequent non-missing category. If a numeric column is entirely missing, its mean cannot be calculated and needs separate handling.</aside>
+    </article><article class="question" id="q8" data-search="Q8. Comprehensive Descriptive Statistical Analysis Calculate mean, median, mode, variance, SD, range, min/max, quartiles and IQR; calculate coefficient of variation; detect IQR outliers and display their rows.">
+      <div class="qhead"><span class="qnum">Q08</span><div><h2>Comprehensive Descriptive Statistical Analysis</h2><p class="eyebrow">Question 8 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Calculate mean, median, mode, variance, SD, range, min/max, quartiles and IQR; calculate coefficient of variation; detect IQR outliers and display their rows.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>data &lt;- read.csv(&quot;StudentsPerformance.csv&quot;)
+names(data) &lt;- tolower(gsub(&quot; &quot;, &quot;_&quot;, names(data)))
+x &lt;- na.omit(data$math_score)
+
+mode_value &lt;- function(x) {
+  names(which.max(table(x)))
+}
+
+q &lt;- quantile(x, c(0.25, 0.50, 0.75))
+iqr_value &lt;- IQR(x)
+lower &lt;- q[1] - 1.5 * iqr_value
+upper &lt;- q[3] + 1.5 * iqr_value
+outlier_rows &lt;- data[!is.na(data$math_score) &amp;
+                     (data$math_score &lt; lower |
+                      data$math_score &gt; upper), ]
+
+cat(&quot;Mean:&quot;, mean(x), &quot;\n&quot;)
+cat(&quot;Median:&quot;, median(x), &quot;\n&quot;)
+cat(&quot;Mode:&quot;, mode_value(x), &quot;\n&quot;)
+cat(&quot;Variance:&quot;, var(x), &quot;\n&quot;)
+cat(&quot;Standard deviation:&quot;, sd(x), &quot;\n&quot;)
+cat(&quot;Range:&quot;, diff(range(x)), &quot;\n&quot;)
+cat(&quot;Minimum:&quot;, min(x), &quot;Maximum:&quot;, max(x), &quot;\n&quot;)
+print(q)
+cat(&quot;IQR:&quot;, iqr_value, &quot;\n&quot;)
+cat(&quot;Coefficient of variation:&quot;, sd(x) / mean(x) * 100, &quot;%\n&quot;)
+cat(&quot;Outlier limits:&quot;, lower, &quot;to&quot;, upper, &quot;\n&quot;)
+print(outlier_rows)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> The coefficient of variation is SD divided by mean, multiplied by 100. Q2 is the median.</aside>
+    </article><article class="question" id="q9" data-search="Q9. Comparative Statistical Analysis of Two Datasets Import Students Performance and Mall Customers; select Math Score and Annual Income; calculate mean, median, SD, variance, CV and IQR; compare relative variability.">
+      <div class="qhead"><span class="qnum">Q09</span><div><h2>Comparative Statistical Analysis of Two Datasets</h2><p class="eyebrow">Question 9 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Import Students Performance and Mall Customers; select Math Score and Annual Income; calculate mean, median, SD, variance, CV and IQR; compare relative variability.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>students &lt;- read.csv(&quot;StudentsPerformance.csv&quot;)
+mall &lt;- read.csv(&quot;Mall_Customers.csv&quot;)
+
+names(students) &lt;- tolower(gsub(&quot; &quot;, &quot;_&quot;, names(students)))
+names(mall) &lt;- tolower(gsub(&quot; &quot;, &quot;_&quot;, names(mall)))
+
+math &lt;- na.omit(students$math_score)
+income &lt;- na.omit(mall$annual_income)
+
+summary_stats &lt;- function(x) {
+  c(Mean = mean(x), Median = median(x),
+    SD = sd(x), Variance = var(x),
+    CV = sd(x) / mean(x) * 100, IQR = IQR(x))
+}
+
+comparison &lt;- rbind(
+  Math_Score = summary_stats(math),
+  Annual_Income = summary_stats(income)
+)
+print(comparison)
+
+if (comparison[1, &quot;CV&quot;] &gt; comparison[2, &quot;CV&quot;]) {
+  cat(&quot;Math Score has greater relative variability&quot;)
+} else {
+  cat(&quot;Annual Income has greater relative variability&quot;)
+}</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> Column names are assumed to become math_score and annual_income after conversion to lowercase with underscores.</aside>
+    </article><article class="question" id="q10" data-search="Q10. Statistical Summary Using User-Defined Functions Import all three datasets and handle missing values; define a function for mean, median, mode, SD and variance; apply to Math Score, Annual Income and Petal Length; compare CV.">
+      <div class="qhead"><span class="qnum">Q10</span><div><h2>Statistical Summary Using User-Defined Functions</h2><p class="eyebrow">Question 10 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Import all three datasets and handle missing values; define a function for mean, median, mode, SD and variance; apply to Math Score, Annual Income and Petal Length; compare CV.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>students &lt;- read.csv(&quot;StudentsPerformance.csv&quot;)
+mall &lt;- read.csv(&quot;Mall_Customers.csv&quot;)
+iris_data &lt;- iris
+
+names(students) &lt;- tolower(gsub(&quot; &quot;, &quot;_&quot;, names(students)))
+names(mall) &lt;- tolower(gsub(&quot; &quot;, &quot;_&quot;, names(mall)))
+
+mode_value &lt;- function(x) {
+  names(which.max(table(x)))
+}
+
+stats_function &lt;- function(x) {
+  x &lt;- na.omit(x)
+  c(Mean = mean(x), Median = median(x),
+    Mode = as.numeric(mode_value(x)),
+    SD = sd(x), Variance = var(x),
+    CV = sd(x) / mean(x) * 100)
+}
+
+# Remove missing values in the selected attributes.
+a &lt;- students$math_score
+b &lt;- mall$annual_income
+c &lt;- iris_data$Petal.Length
+
+result &lt;- rbind(
+  Math_Score = stats_function(a),
+  Annual_Income = stats_function(b),
+  Petal_Length = stats_function(c)
+)
+print(result)
+
+highest_cv &lt;- rownames(result)[which.max(result[, &quot;CV&quot;])]
+cat(&quot;Highest coefficient of variation:&quot;, highest_cv)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> The built-in iris dataset is used for Iris. Mode is returned as a numeric value here because the selected variables are numeric.</aside>
+    </article><article class="question" id="q11" data-search="Q11. Multiple Graphical Representations of Categorical Data Create frequency tables for gender and parental education; draw bar plots; draw test-preparation pie chart; add titles/labels/legend; identify most frequent categories.">
+      <div class="qhead"><span class="qnum">Q11</span><div><h2>Multiple Graphical Representations of Categorical Data</h2><p class="eyebrow">Question 11 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Create frequency tables for gender and parental education; draw bar plots; draw test-preparation pie chart; add titles/labels/legend; identify most frequent categories.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>data &lt;- read.csv(&quot;StudentsPerformance.csv&quot;)
+
+gender_table &lt;- table(data$gender)
+education_table &lt;- table(data$`parental level of education`)
+prep_table &lt;- table(data$`test preparation course`)
+
+print(gender_table)
+print(education_table)
+print(prep_table)
+
+barplot(gender_table, main = &quot;Gender Distribution&quot;,
+        xlab = &quot;Gender&quot;, ylab = &quot;Frequency&quot;,
+        col = &quot;skyblue&quot;)
+
+barplot(education_table, main = &quot;Parental Education&quot;,
+        xlab = &quot;Education&quot;, ylab = &quot;Frequency&quot;,
+        las = 2, col = &quot;lightgreen&quot;)
+
+pie(prep_table, main = &quot;Test Preparation Course&quot;,
+    col = c(&quot;orange&quot;, &quot;skyblue&quot;))
+legend(&quot;topright&quot;, legend = names(prep_table),
+       fill = c(&quot;orange&quot;, &quot;skyblue&quot;))
+
+cat(&quot;Most common gender:&quot;, names(which.max(gender_table)), &quot;\n&quot;)
+cat(&quot;Most common parental education:&quot;,
+    names(which.max(education_table)), &quot;\n&quot;)
+cat(&quot;Most common preparation category:&quot;,
+    names(which.max(prep_table)), &quot;\n&quot;)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> Backticks are needed around column names containing spaces.</aside>
+    </article><article class="question" id="q12" data-search="Q12. Analysis of Continuous Data Using Graphs Create a grouped frequency distribution for Math Scores; draw histogram and frequency polygon using class midpoints; create stem-and-leaf plot; find modal class interval.">
+      <div class="qhead"><span class="qnum">Q12</span><div><h2>Analysis of Continuous Data Using Graphs</h2><p class="eyebrow">Question 12 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Create a grouped frequency distribution for Math Scores; draw histogram and frequency polygon using class midpoints; create stem-and-leaf plot; find modal class interval.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>data &lt;- read.csv(&quot;StudentsPerformance.csv&quot;)
+x &lt;- na.omit(data$`math score`)
+
+breaks &lt;- seq(0, 100, by = 10)
+frequency &lt;- hist(x, breaks = breaks, plot = FALSE,
+                  right = FALSE)$counts
+midpoints &lt;- head(breaks, -1) + 5
+
+freq_table &lt;- data.frame(
+  Class_Interval = paste(head(breaks, -1),
+                         tail(breaks, -1), sep = &quot;-&quot;),
+  Midpoint = midpoints,
+  Frequency = frequency
+)
+print(freq_table)
+
+hist(x, breaks = breaks, right = FALSE,
+     main = &quot;Histogram of Math Scores&quot;,
+     xlab = &quot;Math Score&quot;, ylab = &quot;Frequency&quot;,
+     col = &quot;skyblue&quot;)
+
+plot(midpoints, frequency, type = &quot;o&quot;,
+     main = &quot;Frequency Polygon&quot;,
+     xlab = &quot;Class Midpoint&quot;, ylab = &quot;Frequency&quot;,
+     pch = 16)
+
+stem(x)
+
+modal_class &lt;- freq_table[which.max(frequency), ]
+print(modal_class)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> Class intervals are 0–10, 10–20, …, 90–100. The modal class is the interval with the highest frequency.</aside>
+    </article><article class="question" id="q13" data-search="Q13. Comparative Visualization Using Box Plots Create a combined box plot for Math, Reading and Writing; calculate five-number summaries; identify outliers; compare medians and variability.">
+      <div class="qhead"><span class="qnum">Q13</span><div><h2>Comparative Visualization Using Box Plots</h2><p class="eyebrow">Question 13 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Create a combined box plot for Math, Reading and Writing; calculate five-number summaries; identify outliers; compare medians and variability.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>data &lt;- read.csv(&quot;StudentsPerformance.csv&quot;)
+
+scores &lt;- data.frame(
+  Math = data$`math score`,
+  Reading = data$`reading score`,
+  Writing = data$`writing score`
+)
+
+boxplot(scores, main = &quot;Scores Comparison&quot;,
+        ylab = &quot;Marks&quot;, col = c(&quot;skyblue&quot;, &quot;lightgreen&quot;, &quot;pink&quot;))
+
+for (subject in names(scores)) {
+  x &lt;- na.omit(scores[[subject]])
+  cat(&quot;\n&quot;, subject, &quot;five-number summary:\n&quot;)
+  print(fivenum(x))
+  q &lt;- quantile(x, c(0.25, 0.75))
+  limits &lt;- c(q[1] - 1.5 * IQR(x), q[2] + 1.5 * IQR(x))
+  cat(&quot;Outliers:\n&quot;)
+  print(x[x &lt; limits[1] | x &gt; limits[2]])
+  cat(&quot;Median:&quot;, median(x), &quot;IQR:&quot;, IQR(x), &quot;\n&quot;)
+}
+
+medians &lt;- sapply(scores, median, na.rm = TRUE)
+variability &lt;- sapply(scores, IQR, na.rm = TRUE)
+cat(&quot;Highest median:&quot;, names(which.max(medians)), &quot;\n&quot;)
+cat(&quot;Highest variability (IQR):&quot;,
+    names(which.max(variability)), &quot;\n&quot;)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> Variability is compared using IQR. fivenum() returns minimum, lower hinge, median, upper hinge and maximum.</aside>
+    </article><article class="question" id="q14" data-search="Q14. Relationship Analysis Using Scatter Plots Draw Math–Reading and Math–Writing scatter plots; calculate correlations; identify stronger linear relationship; label plots and interpret.">
+      <div class="qhead"><span class="qnum">Q14</span><div><h2>Relationship Analysis Using Scatter Plots</h2><p class="eyebrow">Question 14 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Draw Math–Reading and Math–Writing scatter plots; calculate correlations; identify stronger linear relationship; label plots and interpret.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>data &lt;- read.csv(&quot;StudentsPerformance.csv&quot;)
+
+math &lt;- data$`math score`
+reading &lt;- data$`reading score`
+writing &lt;- data$`writing score`
+
+par(mfrow = c(1, 2))
+plot(math, reading, main = &quot;Math vs Reading&quot;,
+     xlab = &quot;Math Score&quot;, ylab = &quot;Reading Score&quot;,
+     pch = 16, col = &quot;blue&quot;)
+plot(math, writing, main = &quot;Math vs Writing&quot;,
+     xlab = &quot;Math Score&quot;, ylab = &quot;Writing Score&quot;,
+     pch = 17, col = &quot;red&quot;)
+par(mfrow = c(1, 1))
+
+cor1 &lt;- cor(math, reading, use = &quot;complete.obs&quot;)
+cor2 &lt;- cor(math, writing, use = &quot;complete.obs&quot;)
+cat(&quot;Math-Reading correlation:&quot;, cor1, &quot;\n&quot;)
+cat(&quot;Math-Writing correlation:&quot;, cor2, &quot;\n&quot;)
+
+if (abs(cor1) &gt; abs(cor2)) {
+  cat(&quot;Math and Reading have the stronger linear relationship.&quot;)
+} else {
+  cat(&quot;Math and Writing have the stronger linear relationship.&quot;)
+}</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> A correlation closer to +1 or −1 indicates a stronger linear relationship. Positive values indicate that both variables tend to increase together.</aside>
+    </article><article class="question" id="q15" data-search="Q15. Comprehensive Data Visualization and Interpretation Create gender frequency table and bar plot; Math histogram and frequency polygon; combined score box plot; Reading–Writing scatter plot; interpret distribution, variability, outliers and relationship.">
+      <div class="qhead"><span class="qnum">Q15</span><div><h2>Comprehensive Data Visualization and Interpretation</h2><p class="eyebrow">Question 15 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Create gender frequency table and bar plot; Math histogram and frequency polygon; combined score box plot; Reading–Writing scatter plot; interpret distribution, variability, outliers and relationship.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>data &lt;- read.csv(&quot;StudentsPerformance.csv&quot;)
+
+# 1. Gender frequency and bar plot
+gender_freq &lt;- table(data$gender)
+print(gender_freq)
+barplot(gender_freq, main = &quot;Gender Distribution&quot;,
+        xlab = &quot;Gender&quot;, ylab = &quot;Frequency&quot;,
+        col = &quot;skyblue&quot;)
+
+# 2. Histogram and frequency polygon
+math &lt;- na.omit(data$`math score`)
+h &lt;- hist(math, breaks = seq(0, 100, 10), plot = FALSE)
+hist(math, breaks = seq(0, 100, 10),
+     main = &quot;Math Score Histogram&quot;,
+     xlab = &quot;Math Score&quot;, col = &quot;lightblue&quot;)
+mid &lt;- h$mids
+plot(mid, h$counts, type = &quot;o&quot;,
+     main = &quot;Math Score Frequency Polygon&quot;,
+     xlab = &quot;Class Midpoint&quot;, ylab = &quot;Frequency&quot;)
+
+# 3. Box plot
+boxplot(data$`math score`, data$`reading score`,
+        data$`writing score`,
+        names = c(&quot;Math&quot;, &quot;Reading&quot;, &quot;Writing&quot;),
+        main = &quot;Subject Score Comparison&quot;,
+        ylab = &quot;Marks&quot;, col = c(&quot;skyblue&quot;, &quot;pink&quot;, &quot;lightgreen&quot;))
+
+# 4. Reading and Writing scatter plot
+plot(data$`reading score`, data$`writing score`,
+     main = &quot;Reading vs Writing&quot;,
+     xlab = &quot;Reading Score&quot;, ylab = &quot;Writing Score&quot;,
+     pch = 16, col = &quot;blue&quot;)
+
+# 5. Numerical relationship and interpretation aid
+cat(&quot;Reading-Writing correlation:&quot;,
+    cor(data$`reading score`, data$`writing score`,
+        use = &quot;complete.obs&quot;), &quot;\n&quot;)
+cat(&quot;Math score summary:\n&quot;)
+print(summary(math))
+cat(&quot;Math score IQR:&quot;, IQR(math), &quot;\n&quot;)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> In the exam, describe the actual graph: histogram shows the score distribution; box plot compares medians/spread and marks outliers; scatter plot direction and correlation describe the relationship.</aside>
+    </article><article class="question" id="q16" data-search="Q16. Binomial Distribution For n = 20 and defective probability p = 0.05, calculate exactly 2, at most 2, and more than 2 defectives.">
+      <div class="qhead"><span class="qnum">Q16</span><div><h2>Binomial Distribution</h2><p class="eyebrow">Question 16 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>For n = 20 and defective probability p = 0.05, calculate exactly 2, at most 2, and more than 2 defectives.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>n &lt;- 20
+p &lt;- 0.05
+
+exactly_2 &lt;- dbinom(2, size = n, prob = p)
+at_most_2 &lt;- pbinom(2, size = n, prob = p)
+more_than_2 &lt;- 1 - pbinom(2, size = n, prob = p)
+
+cat(&quot;Exactly 2:&quot;, exactly_2, &quot;\n&quot;)
+cat(&quot;At most 2:&quot;, at_most_2, &quot;\n&quot;)
+cat(&quot;More than 2:&quot;, more_than_2, &quot;\n&quot;)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> dbinom() gives P(X = x). pbinom() gives P(X ≤ x).</aside>
+    </article><article class="question" id="q17" data-search="Q17. Poisson Distribution For an average of 5 calls per hour, calculate exactly 3, at most 3 and more than 3 calls.">
+      <div class="qhead"><span class="qnum">Q17</span><div><h2>Poisson Distribution</h2><p class="eyebrow">Question 17 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>For an average of 5 calls per hour, calculate exactly 3, at most 3 and more than 3 calls.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>lambda &lt;- 5
+
+exactly_3 &lt;- dpois(3, lambda)
+at_most_3 &lt;- ppois(3, lambda)
+more_than_3 &lt;- 1 - ppois(3, lambda)
+
+cat(&quot;Exactly 3 calls:&quot;, exactly_3, &quot;\n&quot;)
+cat(&quot;At most 3 calls:&quot;, at_most_3, &quot;\n&quot;)
+cat(&quot;More than 3 calls:&quot;, more_than_3, &quot;\n&quot;)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> dpois() gives exact probability; ppois() gives cumulative probability.</aside>
+    </article><article class="question" id="q18" data-search="Q18. Normal Distribution and Z-Score For marks with mean 65 and SD 10, calculate P(X &lt; 55), P(55 &lt; X &lt; 75), Z for 75 and plot the normal curve.">
+      <div class="qhead"><span class="qnum">Q18</span><div><h2>Normal Distribution and Z-Score</h2><p class="eyebrow">Question 18 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>For marks with mean 65 and SD 10, calculate P(X &lt; 55), P(55 &lt; X &lt; 75), Z for 75 and plot the normal curve.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>mu &lt;- 65
+sigma &lt;- 10
+
+p_less_55 &lt;- pnorm(55, mean = mu, sd = sigma)
+p_between &lt;- pnorm(75, mu, sigma) - pnorm(55, mu, sigma)
+z_score &lt;- (75 - mu) / sigma
+
+cat(&quot;P(X &lt; 55):&quot;, p_less_55, &quot;\n&quot;)
+cat(&quot;P(55 &lt; X &lt; 75):&quot;, p_between, &quot;\n&quot;)
+cat(&quot;Z-score for 75:&quot;, z_score, &quot;\n&quot;)
+
+x &lt;- seq(mu - 4 * sigma, mu + 4 * sigma, length = 100)
+y &lt;- dnorm(x, mean = mu, sd = sigma)
+plot(x, y, type = &quot;l&quot;, lwd = 2,
+     main = &quot;Normal Distribution&quot;,
+     xlab = &quot;Marks&quot;, ylab = &quot;Density&quot;)
+abline(v = 75, col = &quot;red&quot;, lty = 2)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> Z = (X − mean) / standard deviation. Here the Z-score for 75 is 1.</aside>
+    </article><article class="question" id="q19" data-search="Q19. Chi-Square Distribution For 5 degrees of freedom, calculate density at 8, P(X ≤ 8), and P(X &gt; 8).">
+      <div class="qhead"><span class="qnum">Q19</span><div><h2>Chi-Square Distribution</h2><p class="eyebrow">Question 19 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>For 5 degrees of freedom, calculate density at 8, P(X ≤ 8), and P(X &gt; 8).</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>df &lt;- 5
+x &lt;- 8
+
+density &lt;- dchisq(x, df)
+less_equal &lt;- pchisq(x, df)
+greater &lt;- 1 - pchisq(x, df)
+
+cat(&quot;Density at 8:&quot;, density, &quot;\n&quot;)
+cat(&quot;P(X &lt;= 8):&quot;, less_equal, &quot;\n&quot;)
+cat(&quot;P(X &gt; 8):&quot;, greater, &quot;\n&quot;)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> dchisq() gives density, not the probability at one exact continuous value. pchisq() gives the cumulative probability.</aside>
+    </article><article class="question" id="q20" data-search="Q20. Student&#x27;s t-Distribution For 10 degrees of freedom, calculate density at t = 2, P(T ≤ 2), and the two-tailed probability.">
+      <div class="qhead"><span class="qnum">Q20</span><div><h2>Student&#x27;s t-Distribution</h2><p class="eyebrow">Question 20 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>For 10 degrees of freedom, calculate density at t = 2, P(T ≤ 2), and the two-tailed probability.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>df &lt;- 10
+t &lt;- 2
+
+density &lt;- dt(t, df)
+left_probability &lt;- pt(t, df)
+two_tailed &lt;- 2 * (1 - pt(abs(t), df))
+
+cat(&quot;Density at t = 2:&quot;, density, &quot;\n&quot;)
+cat(&quot;P(T &lt;= 2):&quot;, left_probability, &quot;\n&quot;)
+cat(&quot;Two-tailed probability:&quot;, two_tailed, &quot;\n&quot;)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> The two-tailed probability is 2 × P(T ≥ |2|), using symmetry of the t-distribution.</aside>
+    </article><article class="question" id="q21" data-search="Q21. F-Distribution For numerator df = 5 and denominator df = 10, calculate density at F = 2.5, P(F ≤ 2.5), and P(F &gt; 2.5).">
+      <div class="qhead"><span class="qnum">Q21</span><div><h2>F-Distribution</h2><p class="eyebrow">Question 21 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>For numerator df = 5 and denominator df = 10, calculate density at F = 2.5, P(F ≤ 2.5), and P(F &gt; 2.5).</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>df1 &lt;- 5
+df2 &lt;- 10
+f &lt;- 2.5
+
+density &lt;- df(f, df1, df2)
+less_equal &lt;- pf(f, df1, df2)
+greater &lt;- 1 - pf(f, df1, df2)
+
+cat(&quot;Density at F = 2.5:&quot;, density, &quot;\n&quot;)
+cat(&quot;P(F &lt;= 2.5):&quot;, less_equal, &quot;\n&quot;)
+cat(&quot;P(F &gt; 2.5):&quot;, greater, &quot;\n&quot;)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> df() is the F density function; pf() is the cumulative distribution function.</aside>
+    </article><article class="question" id="q22" data-search="Q22. Confidence Interval for Population Mean Use the 15 marks from Assignment 5B; calculate sample mean and SD; calculate a 95% t confidence interval; verify with t.test().">
+      <div class="qhead"><span class="qnum">Q22</span><div><h2>Confidence Interval for Population Mean</h2><p class="eyebrow">Question 22 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Use the 15 marks from Assignment 5B; calculate sample mean and SD; calculate a 95% t confidence interval; verify with t.test().</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code># Enter the 15 marks exactly as given in Assignment 5B.
+marks &lt;- c(NA, NA, NA, NA, NA, NA, NA, NA,
+           NA, NA, NA, NA, NA, NA, NA)
+
+# Replace the NA values above with the actual 15 marks.
+marks &lt;- na.omit(marks)
+
+n &lt;- length(marks)
+sample_mean &lt;- mean(marks)
+sample_sd &lt;- sd(marks)
+error &lt;- qt(0.975, df = n - 1) * sample_sd / sqrt(n)
+
+lower &lt;- sample_mean - error
+upper &lt;- sample_mean + error
+
+cat(&quot;Sample mean:&quot;, sample_mean, &quot;\n&quot;)
+cat(&quot;Sample SD:&quot;, sample_sd, &quot;\n&quot;)
+cat(&quot;95% confidence interval:&quot;, lower, &quot;to&quot;, upper, &quot;\n&quot;)
+
+test &lt;- t.test(marks, conf.level = 0.95)
+print(test)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> The PDF refers to Assignment 5B but does not include its 15 marks. Enter those marks before running. The confidence interval is mean ± t critical × SD/√n.</aside>
+    </article><article class="question" id="q23" data-search="Q23. Confidence Interval for Population Proportion For 42 passes out of 60 students, calculate sample proportion; obtain 95% confidence interval using prop.test(); calculate critical Z and interpret.">
+      <div class="qhead"><span class="qnum">Q23</span><div><h2>Confidence Interval for Population Proportion</h2><p class="eyebrow">Question 23 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>For 42 passes out of 60 students, calculate sample proportion; obtain 95% confidence interval using prop.test(); calculate critical Z and interpret.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>passed &lt;- 42
+total &lt;- 60
+
+p_hat &lt;- passed / total
+result &lt;- prop.test(passed, total, conf.level = 0.95)
+z_critical &lt;- qnorm(0.975)
+
+cat(&quot;Sample proportion:&quot;, p_hat, &quot;\n&quot;)
+cat(&quot;Sample percentage:&quot;, p_hat * 100, &quot;%\n&quot;)
+cat(&quot;Critical Z-value:&quot;, z_critical, &quot;\n&quot;)
+print(result)
+cat(&quot;95% confidence interval:&quot;, result$conf.int[1],
+    &quot;to&quot;, result$conf.int[2], &quot;\n&quot;)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> The critical Z-value for a two-sided 95% confidence interval is approximately 1.96. prop.test() uses a continuity correction by default.</aside>
+    </article><article class="question" id="q24" data-search="Q24. One-Sample t-Test Test whether the population mean is 70 using the given 10 marks, at 5% significance; state hypotheses and display statistic, p-value and conclusion.">
+      <div class="qhead"><span class="qnum">Q24</span><div><h2>One-Sample t-Test</h2><p class="eyebrow">Question 24 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Test whether the population mean is 70 using the given 10 marks, at 5% significance; state hypotheses and display statistic, p-value and conclusion.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>marks &lt;- c(68, 72, 75, 70, 69, 74, 71, 73, 67, 76)
+
+# H0: population mean = 70
+# H1: population mean is not equal to 70
+result &lt;- t.test(marks, mu = 70,
+                 alternative = &quot;two.sided&quot;,
+                 conf.level = 0.95)
+print(result)
+
+cat(&quot;Test statistic:&quot;, result$statistic, &quot;\n&quot;)
+cat(&quot;P-value:&quot;, result$p.value, &quot;\n&quot;)
+
+if (result$p.value &lt; 0.05) {
+  cat(&quot;Reject H0: significant evidence that mean differs from 70.&quot;)
+} else {
+  cat(&quot;Do not reject H0: insufficient evidence that mean differs from 70.&quot;)
+}</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> This is a two-sided one-sample t-test. Reject H0 when p-value &lt; 0.05.</aside>
+    </article><article class="question" id="q25" data-search="Q25. Two-Sample t-Test Compare Group A and Group B assuming equal population variances; state hypotheses and interpret p-value at 5%.">
+      <div class="qhead"><span class="qnum">Q25</span><div><h2>Two-Sample t-Test</h2><p class="eyebrow">Question 25 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Compare Group A and Group B assuming equal population variances; state hypotheses and interpret p-value at 5%.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>A &lt;- c(65, 68, 70, 66, 72, 69, 67, 71, 64, 68)
+B &lt;- c(72, 75, 78, 74, 76, 73, 79, 77, 71, 75)
+
+# H0: mean of A = mean of B
+# H1: mean of A is not equal to mean of B
+result &lt;- t.test(A, B, var.equal = TRUE,
+                 alternative = &quot;two.sided&quot;)
+print(result)
+
+cat(&quot;Test statistic:&quot;, result$statistic, &quot;\n&quot;)
+cat(&quot;P-value:&quot;, result$p.value, &quot;\n&quot;)
+
+if (result$p.value &lt; 0.05) {
+  cat(&quot;Reject H0: the group means differ significantly.&quot;)
+} else {
+  cat(&quot;Do not reject H0: no significant difference in means.&quot;)
+}</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> var.equal = TRUE specifies the pooled two-sample t-test.</aside>
+    </article><article class="question" id="q26" data-search="Q26. Independent-Samples t-Test and Wilcoxon Test Compare Traditional and Smart teaching groups using an independent t-test and Wilcoxon rank-sum test; compare and interpret both.">
+      <div class="qhead"><span class="qnum">Q26</span><div><h2>Independent-Samples t-Test and Wilcoxon Test</h2><p class="eyebrow">Question 26 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Compare Traditional and Smart teaching groups using an independent t-test and Wilcoxon rank-sum test; compare and interpret both.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>traditional &lt;- c(65, 70, 68, 72, 66, 69, 71, 67)
+smart &lt;- c(72, 76, 74, 78, 73, 77, 75, 79)
+
+# H0: the two groups have the same mean (t-test)
+t_result &lt;- t.test(traditional, smart,
+                   var.equal = FALSE)
+print(t_result)
+
+# H0: the two distributions are equal (Wilcoxon test)
+w_result &lt;- wilcox.test(traditional, smart,
+                        alternative = &quot;two.sided&quot;,
+                        exact = FALSE)
+print(w_result)
+
+cat(&quot;t-test p-value:&quot;, t_result$p.value, &quot;\n&quot;)
+cat(&quot;Wilcoxon p-value:&quot;, w_result$p.value, &quot;\n&quot;)</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> The t-test compares means under its assumptions. Wilcoxon rank-sum is a non-parametric comparison based on ranks/distributions. At 5%, compare each p-value with 0.05.</aside>
+    </article><article class="question" id="q27" data-search="Q27. One-Way ANOVA Create a data frame of marks and teaching methods; perform one-way ANOVA; display summary and interpret p-value.">
+      <div class="qhead"><span class="qnum">Q27</span><div><h2>One-Way ANOVA</h2><p class="eyebrow">Question 27 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Create a data frame of marks and teaching methods; perform one-way ANOVA; display summary and interpret p-value.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>marks &lt;- c(65, 68, 70, 66, 72,
+           72, 75, 78, 74, 76,
+           78, 80, 82, 79, 81)
+method &lt;- factor(rep(c(&quot;Traditional&quot;, &quot;Smart&quot;, &quot;Blended&quot;),
+                     each = 5))
+
+data &lt;- data.frame(Marks = marks, Method = method)
+print(data)
+
+model &lt;- aov(Marks ~ Method, data = data)
+result &lt;- summary(model)
+print(result)
+
+p_value &lt;- result[[1]][[&quot;Pr(&gt;F)&quot;]][1]
+if (p_value &lt; 0.05) {
+  cat(&quot;Reject H0: at least one teaching method mean differs.&quot;)
+} else {
+  cat(&quot;Do not reject H0: no significant difference among means.&quot;)
+}</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> H0: all three population means are equal. H1: at least one mean differs. ANOVA indicates whether a difference exists, not which pair differs.</aside>
+    </article><article class="question" id="q28" data-search="Q28. Two-Way ANOVA Use Assignment 6 data; create marks, teaching method and study-hours category; perform two-way ANOVA with interaction; interpret both main effects and interaction.">
+      <div class="qhead"><span class="qnum">Q28</span><div><h2>Two-Way ANOVA</h2><p class="eyebrow">Question 28 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Use Assignment 6 data; create marks, teaching method and study-hours category; perform two-way ANOVA with interaction; interpret both main effects and interaction.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code># Replace the example rows below with the exact Assignment 6 data.
+data &lt;- data.frame(
+  Marks = c(65, 68, 72, 75, 78, 80, 70, 73, 76, 79, 82, 85),
+  Method = factor(c(&quot;Traditional&quot;, &quot;Traditional&quot;, &quot;Smart&quot;, &quot;Smart&quot;,
+                    &quot;Blended&quot;, &quot;Blended&quot;, &quot;Traditional&quot;, &quot;Traditional&quot;,
+                    &quot;Smart&quot;, &quot;Smart&quot;, &quot;Blended&quot;, &quot;Blended&quot;)),
+  Study_Hours = factor(c(&quot;Low&quot;, &quot;High&quot;, &quot;Low&quot;, &quot;High&quot;,
+                         &quot;Low&quot;, &quot;High&quot;, &quot;Low&quot;, &quot;High&quot;,
+                         &quot;Low&quot;, &quot;High&quot;, &quot;Low&quot;, &quot;High&quot;))
+)
+
+model &lt;- aov(Marks ~ Method * Study_Hours, data = data)
+result &lt;- summary(model)
+print(data)
+print(result)
+
+# Interpret the three p-values in the ANOVA table:
+# Method: effect of teaching method
+# Study_Hours: effect of study-hours category
+# Method:Study_Hours: interaction effect</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> The actual Assignment 6 data is not included in the PDF. Replace the illustrative rows with the provided data. In the ANOVA table, compare each of the three p-values with 0.05. A significant interaction means the effect of teaching method depends on study-hours category.</aside>
+    </article><article class="question" id="q29" data-search="Q29. F-Test for Equality of Variances Calculate variances for two divisions; perform var.test(); state hypotheses and interpret at 5%.">
+      <div class="qhead"><span class="qnum">Q29</span><div><h2>F-Test for Equality of Variances</h2><p class="eyebrow">Question 29 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Calculate variances for two divisions; perform var.test(); state hypotheses and interpret at 5%.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>A &lt;- c(65, 68, 70, 72, 66, 69, 71, 67, 73, 70)
+B &lt;- c(55, 80, 62, 90, 50, 75, 68, 85, 45, 70)
+
+cat(&quot;Variance of Division A:&quot;, var(A), &quot;\n&quot;)
+cat(&quot;Variance of Division B:&quot;, var(B), &quot;\n&quot;)
+
+# H0: population variances are equal
+# H1: population variances are not equal
+result &lt;- var.test(A, B, alternative = &quot;two.sided&quot;)
+print(result)
+
+if (result$p.value &lt; 0.05) {
+  cat(&quot;Reject H0: the population variances differ significantly.&quot;)
+} else {
+  cat(&quot;Do not reject H0: insufficient evidence of unequal variances.&quot;)
+}</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> The F-test assumes independent normally distributed populations. var.test() performs a two-sided test by default.</aside>
+    </article><article class="question" id="q30" data-search="Q30. Chi-Square Test of Independence – Student Specialization Analysis Create a named contingency matrix; calculate row and column totals and expected frequencies; run chisq.test(); display statistic, df and p-value; state hypotheses and conclusion.">
+      <div class="qhead"><span class="qnum">Q30</span><div><h2>Chi-Square Test of Independence – Student Specialization Analysis</h2><p class="eyebrow">Question 30 of 30</p></div></div>
+      <section class="requirements"><h3>What the question requires</h3><p>Create a named contingency matrix; calculate row and column totals and expected frequencies; run chisq.test(); display statistic, df and p-value; state hypotheses and conclusion.</p></section>
+      <div class="codehead"><h3>R program</h3><button class="copy" type="button">Copy code</button></div>
+      <pre><code>observed &lt;- matrix(c(30, 20, 10,
+                      15, 25, 20),
+                    nrow = 2, byrow = TRUE)
+
+rownames(observed) &lt;- c(&quot;Male&quot;, &quot;Female&quot;)
+colnames(observed) &lt;- c(&quot;AI&quot;, &quot;Data Science&quot;, &quot;Cyber Security&quot;)
+
+cat(&quot;Observed frequencies:\n&quot;)
+print(observed)
+
+cat(&quot;Row totals:\n&quot;)
+print(rowSums(observed))
+cat(&quot;Column totals:\n&quot;)
+print(colSums(observed))
+
+result &lt;- chisq.test(observed, correct = FALSE)
+
+cat(&quot;Expected frequencies:\n&quot;)
+print(result$expected)
+cat(&quot;Chi-square statistic:&quot;, result$statistic, &quot;\n&quot;)
+cat(&quot;Degrees of freedom:&quot;, result$parameter, &quot;\n&quot;)
+cat(&quot;P-value:&quot;, result$p.value, &quot;\n&quot;)
+
+# H0: Gender and specialization preference are independent.
+# H1: Gender and specialization preference are associated.
+if (result$p.value &lt; 0.05) {
+  cat(&quot;Reject H0: gender and specialization are significantly associated.&quot;)
+} else {
+  cat(&quot;Do not reject H0: no significant association is established.&quot;)
+}</code></pre>
+      <aside class="note"><strong>Exam notes:</strong> Expected frequencies are calculated by chisq.test(). The test assumes sufficiently large expected cell counts; inspect the expected-frequency table.</aside>
+    </article>
+<section class="reference"><h2>Quick revision – important R functions</h2><table><thead><tr><th>Function</th><th>Purpose</th></tr></thead><tbody><tr><td><code>rowSums(), rowMeans(), colMeans()</code></td><td>Row totals, row averages and column averages of a matrix/data frame.</td></tr><tr><td><code>which.max(), which.min()</code></td><td>Position of the maximum or minimum value.</td></tr><tr><td><code>rank(-x)</code></td><td>Ranks values from highest to lowest.</td></tr><tr><td><code>table(), prop.table()</code></td><td>Frequency table and proportions.</td></tr><tr><td><code>mean(), median(), sd(), var(), range(), quantile(), IQR()</code></td><td>Descriptive statistics.</td></tr><tr><td><code>hist(), barplot(), pie(), boxplot(), plot(), stem()</code></td><td>Common base R graphs.</td></tr><tr><td><code>dbinom()/pbinom()</code></td><td>Exact/cumulative binomial probabilities.</td></tr><tr><td><code>dpois()/ppois()</code></td><td>Exact/cumulative Poisson probabilities.</td></tr><tr><td><code>dnorm()/pnorm()/qnorm()</code></td><td>Normal density, cumulative probability and quantile.</td></tr><tr><td><code>dchisq()/pchisq()</code></td><td>Chi-square density and cumulative probability.</td></tr><tr><td><code>dt()/pt()</code></td><td>t density and cumulative probability.</td></tr><tr><td><code>df()/pf()</code></td><td>F density and cumulative probability.</td></tr><tr><td><code>t.test()</code></td><td>One-sample and two-sample t-tests; confidence interval for a mean.</td></tr><tr><td><code>prop.test()</code></td><td>Test and confidence interval for a proportion.</td></tr><tr><td><code>aov()</code></td><td>Analysis of variance.</td></tr><tr><td><code>var.test()</code></td><td>F-test for equality of two variances.</td></tr><tr><td><code>chisq.test()</code></td><td>Chi-square test of independence.</td></tr></tbody></table></section>
+</main></div><footer>SDA-ASA Lab ESE · 30 question solutions · Prepared from your supplied question bank</footer>
+
+<div id="update-toast" class="update-toast" style="display:none;">
+  <span>New version available!</span>
+  <button id="btn-refresh" type="button">Update Now</button>
+</div>
+
+<script>
+// --- Copy Code to Clipboard ---
+document.querySelectorAll('.copy').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const code = btn.closest('.question').querySelector('code').innerText;
+    try {
+      await navigator.clipboard.writeText(code);
+      const originalText = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.style.background = '#dcfce7';
+      btn.style.color = '#15803d';
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.background = '';
+        btn.style.color = '';
+      }, 1400);
+    } catch(e) {
+      btn.textContent = 'Select code to copy';
+    }
+  });
+});
+
+// --- Enhanced Search with Stats & Empty State ---
+const searchInput = document.getElementById('search');
+const searchStats = document.getElementById('search-stats');
+const noResults = document.getElementById('no-results');
+const allQuestions = document.querySelectorAll('.question');
+const totalQuestions = allQuestions.length;
+
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const term = e.target.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    allQuestions.forEach((card) => {
+      const text = card.innerText.toLowerCase();
+      const isMatch = !term || text.includes(term);
+      card.classList.toggle('hidden', !isMatch);
+      if (isMatch) visibleCount++;
+    });
+
+    if (searchStats) {
+      if (term) {
+        searchStats.textContent = `Showing ${visibleCount} of ${totalQuestions} questions for "${term}"`;
+      } else {
+        searchStats.textContent = 'Showing 30 of 30 questions · Offline search ready';
+      }
+    }
+
+    if (noResults) {
+      noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+  });
+}
+
+// --- Service Worker Registration with Update Detection ---
+let swRegistration = null;
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then((reg) => {
+        swRegistration = reg;
+        console.log('[PWA] Service Worker registered. Scope:', reg.scope);
+
+        // Check for updates
+        reg.addEventListener('updatefound', () => {
+          const newWorker = reg.installing;
+          if (newWorker) {
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                const toast = document.getElementById('update-toast');
+                if (toast) toast.style.display = 'flex';
+              }
+            });
+          }
+        });
+      })
+      .catch((err) => {
+        console.warn('[PWA] Service Worker registration failed:', err);
+      });
+
+    // Handle controller change (when new worker takes over)
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      window.location.reload();
+    });
+  });
+}
+
+// Update Now button
+const btnRefresh = document.getElementById('btn-refresh');
+if (btnRefresh) {
+  btnRefresh.addEventListener('click', () => {
+    if (swRegistration && swRegistration.waiting) {
+      swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
+    } else {
+      window.location.reload();
+    }
+  });
+}
+
+// --- Online / Offline Status Detection ---
+function updateOnlineStatus() {
+  const pill = document.getElementById('net-status');
+  if (!pill) return;
+  if (navigator.onLine) {
+    pill.className = 'status-pill status-online';
+    pill.innerHTML = '<span class="dot"></span> Online (Offline Ready)';
+    pill.title = 'Connected to internet. All 30 questions remain fully available offline.';
+  } else {
+    pill.className = 'status-pill status-offline';
+    pill.innerHTML = '<span class="dot"></span> Offline Mode (Full Access)';
+    pill.title = 'No internet connection. Operating entirely from offline cache.';
+  }
+}
+
+window.addEventListener('online', updateOnlineStatus);
+window.addEventListener('offline', updateOnlineStatus);
+updateOnlineStatus();
+
+// --- PWA Installation Prompt ---
+let deferredPrompt = null;
+const btnInstall = document.getElementById('btn-install');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (btnInstall) {
+    btnInstall.style.display = 'inline-flex';
+  }
+});
+
+if (btnInstall) {
+  btnInstall.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      console.log('[PWA] Install prompt outcome:', outcome);
+      deferredPrompt = null;
+      btnInstall.style.display = 'none';
+    } else {
+      alert('To install this app on desktop, click the Install icon in the browser address bar. On mobile, tap Share -> Add to Home Screen.');
+    }
+  });
+}
+
+window.addEventListener('appinstalled', () => {
+  console.log('[PWA] App successfully installed!');
+  if (btnInstall) btnInstall.style.display = 'none';
+  deferredPrompt = null;
+});
+
+// Hide install button if already in standalone mode
+if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+  if (btnInstall) btnInstall.style.display = 'none';
+}
+</script>
+</body></html>
