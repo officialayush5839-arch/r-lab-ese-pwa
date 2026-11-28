@@ -1,14 +1,13 @@
 /**
  * Service Worker for R Lab ESE Preparation PWA
- * Version: 1.0.0
- * Provides comprehensive offline caching for all 30 questions and assets.
+ * Version: 2.0.0
+ * Provides bulletproof offline caching for all 30 questions and assets.
  */
 
-const CACHE_NAME = 'r-lab-ese-v1';
+const CACHE_NAME = 'r-lab-ese-v2';
 
 const STATIC_ASSETS = [
   '/',
-  '/index.html',
   '/manifest.json',
   '/favicon.ico',
   '/icons/icon-192.png',
@@ -19,11 +18,32 @@ const STATIC_ASSETS = [
   '/icons/favicon-64.png'
 ];
 
-// Install: Cache critical static assets immediately
+// Install: Cache critical static assets and root HTML immediately
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
+    caches.open(CACHE_NAME).then(async (cache) => {
+      // 1. Fetch and store root HTML under both '/' and '/index.html'
+      try {
+        const rootResponse = await fetch('/', { cache: 'no-cache' });
+        if (rootResponse && rootResponse.ok) {
+          await cache.put('/', rootResponse.clone());
+          await cache.put('/index.html', rootResponse.clone());
+        }
+      } catch (err) {
+        console.warn('[SW] Failed to fetch root HTML during install:', err);
+      }
+
+      // 2. Fetch and store each static asset individually
+      for (const asset of STATIC_ASSETS.slice(1)) {
+        try {
+          const res = await fetch(asset, { cache: 'no-cache' });
+          if (res && res.ok) {
+            await cache.put(asset, res);
+          }
+        } catch (err) {
+          console.warn('[SW] Failed to precache asset:', asset, err);
+        }
+      }
     }).then(() => {
       return self.skipWaiting();
     })
@@ -55,10 +75,10 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
 
-  // Ignore cross-origin non-GET or browser extension schemes
+  // Ignore cross-origin requests
   if (url.origin !== self.location.origin) return;
 
-  // 1. Navigation requests (HTML pages) -> Network-first with instant Cache fallback
+  // 1. Navigation requests (HTML pages) -> Network-first with instant offline cache fallback
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
@@ -66,15 +86,26 @@ self.addEventListener('fetch', (event) => {
           if (networkResponse && networkResponse.status === 200) {
             const responseClone = networkResponse.clone();
             caches.open(CACHE_NAME).then((cache) => {
+              cache.put('/', responseClone.clone());
               cache.put(event.request, responseClone);
             });
           }
           return networkResponse;
         })
-        .catch(() => {
-          // Offline fallback
-          return caches.match(event.request).then((cached) => {
-            return cached || caches.match('/index.html') || caches.match('/');
+        .catch(async () => {
+          // OFFLINE FALLBACK: Return cached root HTML
+          const cache = await caches.open(CACHE_NAME);
+          const matched = await cache.match(event.request, { ignoreSearch: true });
+          if (matched) return matched;
+
+          const rootMatched = await cache.match('/', { ignoreSearch: true });
+          if (rootMatched) return rootMatched;
+
+          const indexMatched = await cache.match('/index.html', { ignoreSearch: true });
+          if (indexMatched) return indexMatched;
+
+          return new Response('Offline: Website was not cached yet. Connect to the internet once to save.', {
+            headers: { 'Content-Type': 'text/plain' }
           });
         })
     );
@@ -83,9 +114,9 @@ self.addEventListener('fetch', (event) => {
 
   // 2. Static Assets (CSS, JS, Icons, Images, Manifest) -> Cache-first with background revalidation
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
+    caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
       if (cachedResponse) {
-        // Fetch in background to update cache for next time
+        // Fetch in background to update cache when online
         fetch(event.request)
           .then((networkResponse) => {
             if (networkResponse && networkResponse.status === 200) {
@@ -111,7 +142,6 @@ self.addEventListener('fetch', (event) => {
         return networkResponse;
       }).catch((err) => {
         console.warn('[SW] Fetch failed for:', event.request.url, err);
-        // Fallback for images/icons if needed
         return null;
       });
     })
