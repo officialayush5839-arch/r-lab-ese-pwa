@@ -3,3 +3,5 @@ lighthouse-report.json
 *.py
 tests/
 .vercel
+
+.vercel
